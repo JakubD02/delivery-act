@@ -28,3 +28,16 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.mutmut]
+source_paths = ["src/delivery_act/core/"]
+pytest_add_cli_args_test_selection = ["tests/"]
+
+[tool.ruff]
+extend-exclude = ["mutants"]
