@@ -24,6 +24,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "mutmut>=3.10.0",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
@@ -31,12 +32,13 @@ dev = [
 
 [tool.pytest.ini_options]
 minversion = "6.0"
-pythonpath = ["src"]
+pythonpath = [".", "src"]
 testpaths = ["tests"]
 addopts = "-ra -q"
 
 [tool.mutmut]
 source_paths = ["src/delivery_act/core/"]
+also_copy = ["api/"]
 pytest_add_cli_args_test_selection = ["tests/"]
 
 [tool.ruff]
