@@ -18,14 +18,13 @@ from api.schemas import (
     HistoryEntry,
     HistoryResponse,
 )
-from api.service import ACOService, ExactService, OptimizationService
 
 router = APIRouter(prefix="/api/v1", tags=["routing"])
 
 
 @router.post("/solve/aco", response_model=ACOSolveResponse)
 def solve_with_aco(
-    payload: ACOSolveRequest, service: ACOService = GetACOServiceDep
+    payload: ACOSolveRequest, service: GetACOServiceDep
 ) -> ACOSolveResponse:
     try:
         return service.solve(payload)
@@ -38,7 +37,7 @@ def solve_with_aco(
 
 @router.post("/solve/exact", response_model=ExactResponse)
 def solve_with_exact(
-    payload: ExactRequest, service: ExactService = GetExactServiceDep
+    payload: ExactRequest, service: GetExactServiceDep
 ) -> ExactResponse:
     try:
         return service.solve(payload)
@@ -52,7 +51,7 @@ def solve_with_exact(
 @router.post("/compare", response_model=CompareResponse)
 def compare_solutions(
     payload: CompareRequest,
-    service: OptimizationService = GetOptimizationServiceDep,
+    service: GetOptimizationServiceDep,
 ) -> CompareResponse:
     try:
         return service.compare(payload)
