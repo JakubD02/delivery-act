@@ -10,7 +10,7 @@ from api.schemas import (
     ExactResponse,
     ProblemInput,
 )
-from delivery_act.core.ACO_solver import ACOConfig, ACOSolver
+from delivery_act.core.aco_solver import ACOConfig, ACOSolver
 from delivery_act.core.contracts import Point, SolverResult
 from delivery_act.core.exact_solver import ExactSolver
 from delivery_act.core.graph import ProblemInstance
