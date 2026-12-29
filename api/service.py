@@ -19,8 +19,8 @@ from delivery_act.core.graph import ProblemInstance
 class HistoryStore(Protocol):
     """Minimal contract for a run history store (easy to mock in tests)."""
 
-    def save_run(self, payload: dict[str, object]) -> str:
-        """Persist a run record and return its identifier."""
+    def save_run(self, payload: dict[str, object]) -> str: ...
+    def list_runs(self) -> list[dict[str, object]]: ...
 
 
 def build_instance(problem: ProblemInput) -> ProblemInstance:
@@ -99,11 +99,7 @@ class ACOService(_BaseService):
         )
 
 
-class ExactService:
-    def __init__(self, history_store: HistoryStore | None = None) -> None:
-        # Store shared dependencies only; keep per-request state out of the service.
-        self._history_store = history_store
-
+class ExactService(_BaseService):
     def solve(self, request: ExactRequest) -> ExactResponse:
         instance = build_instance(request.problem)
         result = ExactSolver(method=request.method, max_nodes=request.max_nodes).solve(
@@ -113,7 +109,7 @@ class ExactService:
         history_id = self._save_history(
             request.save_to_history, "exact", instance, result, cost
         )
-        return ACOSolveResponse(
+        return ExactResponse(
             routes=result.routes,
             cost=cost,
             feasible=result.feasible,
